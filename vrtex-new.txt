@@ -427,6 +427,8 @@ rules:
   # 自维护特例分流规则集
   - RULE-SET,my_proxy,🚀 节点选择
   - RULE-SET,my_direct,DIRECT
+  - PROCESS-NAME,Termius,DIRECT
+  - PROCESS-NAME,ssh,DIRECT
 
   # DNS 防泄露与禁用 QUIC 留在最顶部（禁用 QUIC 会让流量回退到更稳定的 TCP 443，不影响 AI）
   - RULE-SET,BlockHttpDNS,🧱 DNS防泄露
