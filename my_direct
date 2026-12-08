@@ -7,3 +7,7 @@ DOMAIN-SUFFIX,dianping.com
 DOMAIN-SUFFIX,sankuai.com
 IP-CIDR,202.90.108.13/32,no-resolve
 IP-CIDR,202.90.110.46/32,no-resolve
+
+TAILSCALE
+DOMAIN-SUFFIX,tailscale.com
+IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
