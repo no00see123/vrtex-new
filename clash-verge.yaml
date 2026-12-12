@@ -478,7 +478,7 @@ rules:
   - DOMAIN-SUFFIX,dl.google.com,♊ Gemini
   - RULE-SET,Gemini,♊ Gemini
 
-  # Antigravity（Google）—— 专有后端窄口径规则集，进程从手动切换挪入本组
+  # Antigravity（Google）—— 宽口径规则集，进程从手动切换挪入本组
   - PROCESS-NAME,Antigravity.exe,🪐 Antigravity
   - PROCESS-NAME,antigravity.exe,🪐 Antigravity
   - RULE-SET,vrtex_antigravity,🪐 Antigravity
