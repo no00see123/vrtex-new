@@ -24,7 +24,7 @@ def read(name):
     return p.read_text(encoding="utf-8", errors="replace")
 
 
-AI_HINTS = ("Claude", "Gemini", "Muse", "ChatGPT", "Grok")
+AI_HINTS = ("Claude", "Gemini", "Antigravity", "Muse", "ChatGPT", "Grok")
 RULE_TYPES = {
     "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-REGEX",
     "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP", "PROCESS-NAME",
@@ -80,13 +80,13 @@ def check_clash():
     for name, g in groups.items():
         check_group(name, g.get("proxies") or [], "clash-verge.yaml")
     providers = cfg.get("rule-providers", {})
-    for name in ("vrtex_proxy", "vrtex_direct"):
+    for name in ("vrtex_proxy", "vrtex_direct", "vrtex_antigravity"):
         if name not in providers:
             err(f"clash-verge.yaml: rule-provider '{name}' missing")
         elif not str(providers[name].get("url", "")).endswith("/" + name):
             err(f"clash-verge.yaml: rule-provider '{name}' url does not end with /{name}")
     rules = cfg.get("rules", [])
-    for name in ("vrtex_proxy", "vrtex_direct"):
+    for name in ("vrtex_proxy", "vrtex_direct", "vrtex_antigravity"):
         if not any(r.startswith(f"RULE-SET,{name},") for r in rules):
             err(f"clash-verge.yaml: no RULE-SET rule uses '{name}'")
     def idx(pred):
@@ -142,10 +142,11 @@ def check_shadowrocket():
 
 
 def main():
-    for name in ("clash-verge.yaml", "shadowrocket.conf", "vrtex_direct", "vrtex_proxy"):
+    for name in ("clash-verge.yaml", "shadowrocket.conf", "vrtex_direct", "vrtex_proxy", "vrtex_antigravity"):
         read(name)
     check_ruleset("vrtex_direct")
     check_ruleset("vrtex_proxy")
+    check_ruleset("vrtex_antigravity")
     check_clash()
     check_shadowrocket()
     if errors:
