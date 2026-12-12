@@ -38,7 +38,7 @@ def is_ai_group(name):
 
 
 def check_group(name, options, where):
-    if is_ai_group(name) or "漏网之鱼" in name:
+    if is_ai_group(name) or "漏网之鱼" in name or "防泄露" in name:
         if "DIRECT" in options:
             err(f"{where}: group '{name}' must not contain DIRECT (iron rule)")
     if is_ai_group(name) and "REJECT" not in options:
@@ -74,6 +74,8 @@ def check_clash():
     except Exception as e:  # noqa: BLE001
         err(f"clash-verge.yaml: YAML parse failed: {e}")
         return
+    if cfg.get("allow-lan"):
+        err("clash-verge.yaml: allow-lan must be false (LAN must not use the proxy port)")
     groups = {g["name"]: g for g in cfg.get("proxy-groups", [])}
     for name, g in groups.items():
         check_group(name, g.get("proxies") or [], "clash-verge.yaml")
@@ -87,6 +89,13 @@ def check_clash():
     for name in ("vrtex_proxy", "vrtex_direct"):
         if not any(r.startswith(f"RULE-SET,{name},") for r in rules):
             err(f"clash-verge.yaml: no RULE-SET rule uses '{name}'")
+    def idx(pred):
+        return next((i for i, r in enumerate(rules) if pred(r)), None)
+    claude_i = idx(lambda r: "claude.ai" in r)
+    for ad in ("RULE-SET,BanAD,", "RULE-SET,BanProgramAD,"):
+        ad_i = idx(lambda r, ad=ad: r.startswith(ad))
+        if ad_i is not None and claude_i is not None and ad_i < claude_i:
+            err(f"clash-verge.yaml: {ad} must come after AI rules, not before")
     for r in rules:
         m = re.match(r"RULE-SET,([^,]+),(.+)$", r)
         if m and m.group(1) not in providers:

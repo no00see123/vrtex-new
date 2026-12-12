@@ -1,5 +1,5 @@
 mixed-port: 7890
-allow-lan: true
+allow-lan: false
 mode: rule
 log-level: info
 ipv6: false
@@ -46,7 +46,7 @@ proxy-groups:
       - "🚀 手动切换"
       - "REJECT"
 
-  # 普通代理：排除 myself 节点，避免普通流量弄脏 AI 节点的 IP。
+  # 普通代理
   - name: "🚀 节点选择"
     type: select
     include-all: true
@@ -84,13 +84,12 @@ proxy-groups:
     type: select
     proxies:
       - "REJECT"
-      - "DIRECT"
 
   - name: "🛡️ WebRTC防泄露"
     type: select
     proxies:
       - "REJECT"
-      - "DIRECT"
+      - "🚀 手动切换"
 
   - name: "📲 电报消息"
     type: select
@@ -434,9 +433,6 @@ rules:
   - RULE-SET,BlockHttpDNS,🧱 DNS防泄露
   - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((GEOIP,CN)))),REJECT
 
-  - RULE-SET,BanAD,🛑 广告拦截
-  - RULE-SET,BanProgramAD,🍃 应用净化
-
   # Claude
   - DOMAIN-SUFFIX,claude.ai,✴️Claude
   - DOMAIN-SUFFIX,claude.com,✴️Claude
@@ -500,11 +496,14 @@ rules:
   # 多模型 AI 工具（进手动切换，因为它就是给 AI 用的）
   - PROCESS-NAME,Cursor.exe,🚀 手动切换
   - PROCESS-NAME,cursor.exe,🚀 手动切换
-  - PROCESS-NAME,Code.exe,🚀 手动切换
   - PROCESS-NAME,Windsurf.exe,🚀 手动切换
   - PROCESS-NAME,windsurf.exe,🚀 手动切换
   - PROCESS-NAME,Antigravity.exe,🚀 手动切换
   - PROCESS-NAME,antigravity.exe,🚀 手动切换
+
+  # 广告拦截放在 AI 规则之后，避免第三方规则集误杀 AI 域名
+  - RULE-SET,BanAD,🛑 广告拦截
+  - RULE-SET,BanProgramAD,🍃 应用净化
 
   # WebRTC 防真实 IP（移到所有 AI 规则之后，只拦截普通网页的泄露）
   - AND,((NETWORK,UDP),(DST-PORT,3478),(GEOIP,CN)),DIRECT
