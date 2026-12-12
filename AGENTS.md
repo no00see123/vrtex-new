@@ -17,7 +17,7 @@
 - `shadowrocket.conf` — Shadowrocket（苹果端）配置
 - `vrtex_direct` — 自建直连规则集
 - `vrtex_proxy` — 自建代理规则集
-- `vrtex_antigravity` — Antigravity 专有后端规则集（窄口径，不含 Gemini 共享域名；2026-12-13 新增，组名 🪐 Antigravity）
+- `vrtex_antigravity` — Antigravity / Google AI 宽口径规则集（2026-12-13 新增，组名 🪐 Antigravity）
 
 仓库里其他文件（节点脚本等）不在运维范围内，不要顺手改。新增文件（比如本文件和检查脚本）要先经用户同意。
 
@@ -33,6 +33,7 @@
 - 小火箭的 `PROXY` 相当于节点选择，节点选择相当于 Clash 的手动切换，普通组和 AI 组没有混在一起，不要自作主张重构分组。
 - `vrtex_proxy` / `vrtex_direct` 排在 Clash 规则最前面是故意的，不影响 AI 组，不要挪位置。
 - AI 域名不进 `vrtex_proxy` / `vrtex_direct`，必须进各自的 AI 专用组，两份配置同步改。
+- AI 组要宽：宁可杀错不可漏放。共享域名收进多个 AI 组、组之间互抢都无所谓，反正都是手动切换同一节点；怕的是漏到直连或普通组。
 - `myself` 节点已废弃，相关注释删掉即可，不要实现排除逻辑。
 - `clash-verge.yaml` 是 CRLF 换行，编辑时保留，否则 diff 会变成全文件。
 - 两份配置的分组和规则尽量保持一致；一处改了，检查另一处要不要同步。
