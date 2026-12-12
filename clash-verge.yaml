@@ -182,18 +182,18 @@ proxy-groups:
       - "🚀 节点选择"
 
 rule-providers:
-  my_proxy:
+  vrtex_proxy:
     type: http
     behavior: classical
     format: text
     interval: 86400
-    url: https://raw.githubusercontent.com/no00see123/vrtex-new/refs/heads/main/my_proxy
-  my_direct:
+    url: https://raw.githubusercontent.com/no00see123/vrtex-new/refs/heads/main/vrtex_proxy
+  vrtex_direct:
     type: http
     behavior: classical
     format: text
     interval: 86400
-    url: https://raw.githubusercontent.com/no00see123/vrtex-new/refs/heads/main/my_direct
+    url: https://raw.githubusercontent.com/no00see123/vrtex-new/refs/heads/main/vrtex_direct
   BlockHttpDNS:
     type: http
     behavior: classical
@@ -425,8 +425,8 @@ rule-providers:
 
 rules:
   # 自维护特例分流规则集
-  - RULE-SET,my_proxy,🚀 节点选择
-  - RULE-SET,my_direct,DIRECT
+  - RULE-SET,vrtex_proxy,🚀 节点选择
+  - RULE-SET,vrtex_direct,DIRECT
   - PROCESS-NAME,Termius,DIRECT
   - PROCESS-NAME,ssh,DIRECT
 
