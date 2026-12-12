@@ -11,12 +11,13 @@
 - 其次才是：本地局域网不受影响，国内网站尽量走直连。
 - 配置文件只是其中一层防火墙，用户还有其他层；但这一层的原则不打折。
 
-## 只准动这四份
+## 只准动这五份
 
 - `clash-verge.yaml` — Clash Verge 客户端配置
 - `shadowrocket.conf` — Shadowrocket（苹果端）配置
 - `vrtex_direct` — 自建直连规则集
 - `vrtex_proxy` — 自建代理规则集
+- `vrtex_antigravity` — Antigravity 专有后端规则集（窄口径，不含 Gemini 共享域名；2026-12-13 新增，组名 🪐 Antigravity）
 
 仓库里其他文件（节点脚本等）不在运维范围内，不要顺手改。新增文件（比如本文件和检查脚本）要先经用户同意。
 
