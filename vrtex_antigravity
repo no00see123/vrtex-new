@@ -1,12 +1,48 @@
-# Google Antigravity 专有后端（窄口径，不含 Gemini 网页/AI Studio 等共享域名）
+# Google Antigravity / Gemini AI 宽口径规则集
+# 原则：宁可杀错不可漏放。AI 组之间互抢无所谓，都是手动切换同一节点。
+# 含 Antigravity 专有后端 + Gemini/AI Studio/NotebookLM 等 Google AI 共享域名。
 DOMAIN-SUFFIX,antigravity.google
 DOMAIN-SUFFIX,antigravity-unleash.goog
+DOMAIN-KEYWORD,antigravity
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
+DOMAIN,antigravity.google.com
 DOMAIN,cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
 DOMAIN,cloudaicompanion.googleapis.com
 DOMAIN,aicode.googleapis.com
+DOMAIN,aida.googleapis.com
 DOMAIN,aisandbox-pa.googleapis.com
 DOMAIN,geller-pa.googleapis.com
+DOMAIN,aiplatform.googleapis.com
+DOMAIN,oauth2.googleapis.com
+DOMAIN,generativelanguage.googleapis.com
+DOMAIN,aistudio.google.com
+DOMAIN,makersuite.google.com
+DOMAIN,ai.google.dev
+DOMAIN-SUFFIX,ai.studio
+DOMAIN-SUFFIX,gemini.google.com
+DOMAIN-SUFFIX,gemini.google
+DOMAIN-SUFFIX,bard.google.com
+DOMAIN-SUFFIX,generativeai.google
+DOMAIN,gemini.gstatic.com
+DOMAIN,geminiweb-pa.clients.google.com
+DOMAIN,geminiweb-pa.clients6.google.com
+DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
+DOMAIN,robinfrontend-pa.googleapis.com
+DOMAIN,accountcapabilities-pa.googleapis.com
+DOMAIN,subscriptionsfirstparty-pa.googleapis.com
+DOMAIN,subscriptionsmobile-pa.googleapis.com
+DOMAIN,signaler-pa.googleapis.com
+DOMAIN,proactivebackend-pa.googleapis.com
+DOMAIN,labstailwind.pa.googleapis.com
+DOMAIN-SUFFIX,deepmind.google
+DOMAIN-SUFFIX,deepmind.com
+DOMAIN-SUFFIX,jules.google
+DOMAIN-SUFFIX,notebooklm.google
+DOMAIN-SUFFIX,notebook.google
+DOMAIN,notebooklm.googleapis.com
+DOMAIN,notebooklm-pa.googleapis.com
