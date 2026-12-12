@@ -1,0 +1,31 @@
+name: check-configs
+
+on:
+  pull_request:
+    paths:
+      - "clash-verge.yaml"
+      - "shadowrocket.conf"
+      - "vrtex_direct"
+      - "vrtex_proxy"
+      - "scripts/check_configs.py"
+      - ".github/workflows/check-configs.yml"
+  push:
+    branches: [main]
+    paths:
+      - "clash-verge.yaml"
+      - "shadowrocket.conf"
+      - "vrtex_direct"
+      - "vrtex_proxy"
+      - "scripts/check_configs.py"
+      - ".github/workflows/check-configs.yml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python3 scripts/check_configs.py
