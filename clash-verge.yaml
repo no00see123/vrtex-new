@@ -265,12 +265,6 @@ rule-providers:
     interval: 86400
     type: http
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
-  GoogleCN:
-    behavior: classical
-    format: text
-    interval: 86400
-    type: http
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list
   ByteDance:
     behavior: classical
     format: text
@@ -477,6 +471,15 @@ rules:
   - DOMAIN,push.clients6.google.com,♊ Gemini
   - DOMAIN-SUFFIX,dl.google.com,♊ Gemini
   - RULE-SET,Gemini,♊ Gemini
+  # Google 全家桶宽口径进 Gemini 组：登录/统计/安全浏览等伴随域名不能漏到直连或普通组
+  - DOMAIN-SUFFIX,google.com,♊ Gemini
+  - DOMAIN-SUFFIX,googleapis.com,♊ Gemini
+  - DOMAIN-SUFFIX,gstatic.com,♊ Gemini
+  - DOMAIN-SUFFIX,googletagmanager.com,♊ Gemini
+  - DOMAIN-SUFFIX,googletagservices.com,♊ Gemini
+  - DOMAIN-SUFFIX,google-analytics.com,♊ Gemini
+  - DOMAIN-SUFFIX,google.fastly-edge.com,♊ Gemini
+  - DOMAIN-KEYWORD,safebrowsing,♊ Gemini
 
   # Antigravity（Google）—— 宽口径规则集，进程从手动切换挪入本组
   - PROCESS-NAME,Antigravity.exe,🪐 Antigravity
@@ -533,7 +536,6 @@ rules:
   - PROCESS-NAME,termius.exe,DIRECT
 
   - RULE-SET,GoogleFCM,📢 谷歌FCM
-  - RULE-SET,GoogleCN,DIRECT
   - RULE-SET,SteamCN,DIRECT
   - RULE-SET,ByteDance,DIRECT
 
