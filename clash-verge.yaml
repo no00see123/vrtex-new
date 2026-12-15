@@ -265,6 +265,12 @@ rule-providers:
     interval: 86400
     type: http
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
+  GoogleCN:
+    behavior: classical
+    format: text
+    interval: 86400
+    type: http
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list
   ByteDance:
     behavior: classical
     format: text
@@ -536,6 +542,7 @@ rules:
   - PROCESS-NAME,termius.exe,DIRECT
 
   - RULE-SET,GoogleFCM,📢 谷歌FCM
+  - RULE-SET,GoogleCN,DIRECT
   - RULE-SET,SteamCN,DIRECT
   - RULE-SET,ByteDance,DIRECT
 

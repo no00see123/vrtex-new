@@ -89,8 +89,6 @@ def check_clash():
     for name in ("vrtex_proxy", "vrtex_direct", "vrtex_antigravity"):
         if not any(r.startswith(f"RULE-SET,{name},") for r in rules):
             err(f"clash-verge.yaml: no RULE-SET rule uses '{name}'")
-    if any("GoogleCN" in r for r in rules):
-        err("clash-verge.yaml: GoogleCN ruleset sends google keyword DIRECT, must stay removed")
     def idx(pred):
         return next((i for i, r in enumerate(rules) if pred(r)), None)
     claude_i = idx(lambda r: "claude.ai" in r)
@@ -115,8 +113,6 @@ def check_shadowrocket():
     for section in ("[General]", "[Proxy Group]", "[Rule]"):
         if text.count(section) != 1:
             err(f"shadowrocket.conf: section {section} appears {text.count(section)} times")
-    if "GoogleCN" in text:
-        err("shadowrocket.conf: GoogleCN ruleset sends google keyword DIRECT, must stay removed")
     groups = {}
     in_groups = in_rules = False
     for i, raw in enumerate(text.splitlines(), 1):

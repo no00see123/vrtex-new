@@ -24,7 +24,8 @@
 ## 工作方式
 
 - 永远不直接改 `main`。开分支改、开 PR、用户看 diff 认可后由用户合并。
-- 一次一个 PR，一个 PR 只做一件事，小步走。查问题不用 PR，直接答。
+- 一次一个 PR，一个 PR 只做一件事，小步走。
+- 不对已有规则做大规模改动：这套配置已成型、打磨了很久，只做最小必要改动。新增/调整优先用自建规则集（vrtex_direct / vrtex_proxy，Antigravity 用 vrtex_antigravity），不删表、不重构已有分组和顺序。查问题不用 PR，直接答。
 - PR 说明里写清：改了哪几行、为什么、校验结果。改坏了 revert，不硬修。
 - 仓库是公开的：节点链接、订阅地址、密钥永远不进这个仓库。
 
@@ -33,7 +34,7 @@
 - 小火箭的 `PROXY` 相当于节点选择，节点选择相当于 Clash 的手动切换，普通组和 AI 组没有混在一起，不要自作主张重构分组。
 - `vrtex_proxy` / `vrtex_direct` 排在 Clash 规则最前面是故意的，不影响 AI 组，不要挪位置。
 - AI 域名不进 `vrtex_proxy` / `vrtex_direct`，必须进各自的 AI 专用组，两份配置同步改。
-- ACL4SSR 的 GoogleCN 规则集不准用：它含 `DOMAIN-KEYWORD,google` 且走 DIRECT，Google AI 伴随域名（googletagmanager 等）会漏真实 IP（2026-12-14 抓包实锤）。Google 全家桶伴随域名宽口径进 Gemini 组。
+- GoogleCN 规则集保留（2026-12-15 用户要求恢复，PR#5 曾整表删除、用户不认可）：它含 `DOMAIN-KEYWORD,google` 且走 DIRECT，所以 Google AI 伴随域名必须在它之前宽口径进 Gemini 组（googletagmanager 等已显式收录，2026-12-14 抓包实锤漏过）。教训：堵漏靠在表前面加显式规则，不整表删 CN 系规则集；删之前先问用户。
 - AI 组要宽：宁可杀错不可漏放。共享域名收进多个 AI 组、组之间互抢都无所谓，反正都是手动切换同一节点；怕的是漏到直连或普通组。
 - `myself` 节点已废弃，相关注释删掉即可，不要实现排除逻辑。
 - `clash-verge.yaml` 是 CRLF 换行，编辑时保留，否则 diff 会变成全文件。
