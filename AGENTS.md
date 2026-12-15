@@ -33,7 +33,7 @@
 - 小火箭的 `PROXY` 相当于节点选择，节点选择相当于 Clash 的手动切换，普通组和 AI 组没有混在一起，不要自作主张重构分组。
 - `vrtex_proxy` / `vrtex_direct` 排在 Clash 规则最前面是故意的，不影响 AI 组，不要挪位置。
 - AI 域名不进 `vrtex_proxy` / `vrtex_direct`，必须进各自的 AI 专用组，两份配置同步改。
-- ACL4SSR 的 GoogleCN 规则集不准用：它含 `DOMAIN-KEYWORD,google` 且走 DIRECT，Google AI 伴随域名（googletagmanager 等）会漏真实 IP（2026-12-14 抓包实锤）。Google 全家桶伴随域名宽口径进 Gemini 组。
+- GoogleCN 规则集保留（2026-12-15 用户要求恢复，PR#5 曾整表删除、用户不认可）：它含 `DOMAIN-KEYWORD,google` 且走 DIRECT，所以 Google AI 伴随域名必须在它之前宽口径进 Gemini 组（googletagmanager 等已显式收录，2026-12-14 抓包实锤漏过）。教训：堵漏靠在表前面加显式规则，不整表删 CN 系规则集；删之前先问用户。
 - AI 组要宽：宁可杀错不可漏放。共享域名收进多个 AI 组、组之间互抢都无所谓，反正都是手动切换同一节点；怕的是漏到直连或普通组。
 - `myself` 节点已废弃，相关注释删掉即可，不要实现排除逻辑。
 - `clash-verge.yaml` 是 CRLF 换行，编辑时保留，否则 diff 会变成全文件。
