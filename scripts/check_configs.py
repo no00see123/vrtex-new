@@ -151,6 +151,12 @@ def main():
     check_ruleset("vrtex_direct")
     check_ruleset("vrtex_proxy")
     check_ruleset("vrtex_antigravity")
+    direct = read("vrtex_direct")
+    if "DOMAIN-SUFFIX,tailscale.com" not in direct or "IP-CIDR,100.64.0.0/10" not in direct:
+        err("vrtex_direct: tailscale direct protection missing (tailscale.com / 100.64.0.0/10)")
+    sr = read("shadowrocket.conf")
+    if "DOMAIN-SUFFIX,tailscale.com,DIRECT" not in sr or "IP-CIDR,100.64.0.0/10,DIRECT" not in sr:
+        err("shadowrocket.conf: tailscale direct protection missing (tailscale.com / 100.64.0.0/10)")
     check_clash()
     check_shadowrocket()
     if errors:
